@@ -9,7 +9,7 @@
 | # | 할 일 | 확인 |
 |---|---|---|
 | 1 | 평가용 토큰 발급(에이전트 창, 계정당 5개, 한 번만 보임). 토큰은 파일·채팅·기록에 남기지 않는다 | 노출 시 즉시 폐기 후 재발급 |
-| 2 | 새 폴더 `/home/sangho/project/agentgames-eval` 생성 → `.claude/`(스킬·에이전트·훅)와 `CLAUDE.md`, `baso/tools/`, `baso/data/rules.json` 복사. 나머지 baso/*.md 는 빈 틀로(연습 회사 기록 섞지 않음). playbook.md·lessons.md 는 복사(경험칙) | 회사 id·이름을 CLAUDE.md 에서 바꿈 |
+| 2 | 새 폴더 `~/project/agentgames-eval` 생성 → `.claude/`(스킬·에이전트·훅)와 `CLAUDE.md`, `baso/tools/`, `baso/data/rules.json` 복사. 나머지 baso/*.md 는 빈 틀로(연습 회사 기록 섞지 않음). playbook.md·lessons.md 는 복사(경험칙) | 회사 id·이름을 CLAUDE.md 에서 바꿈 |
 | 3 | 그 폴더에서 `claude mcp add` **local 범위**로 baso 서버(평가 토큰 URL) 등록. user 범위 금지. 연습 폴더 설정과 섞이지 않는지 `get_status` 회사 id 로 확인 | watch.py 는 폴더 경로로 설정을 읽으므로 폴더별로 따로 돈다 |
 | 4 | 연습 회사(55)는 감시·운영을 계속할지 결정 — **실행자 하나 원칙**은 회사마다. 두 세션이 서로 다른 회사를 맡는다 | 주인 결정 |
 | 5 | 토큰 측정: runlog 에 루프마다 `분석가 이름·토큰`(Agent 결과 usage) + 메인 세션 `/cost` 를 시작·정산마다 한 줄 | 끝나고 합계 |
