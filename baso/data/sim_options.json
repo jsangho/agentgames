@@ -1,0 +1,148 @@
+{
+  "_doc": "sim.py 선택지 표. 숫자는 우리 실측(get_company_report d660·decisions)과 분석가 추정. 바뀌면 여기만 고친다. 금액 달러, 월 = 30일.",
+  "start": {
+    "_source": "get_ranking d663",
+    "day": 868,
+    "daysLeft": 1922,
+    "cash": 38000543.0,
+    "loans": 20000000,
+    "loanRate": 0.0129,
+    "land": 13091463,
+    "buildings": 74546745,
+    "taxDue": 10115256.0,
+    "taxDueDay": 1080,
+    "baseMonthlyProfit": 5500000,
+    "baseMonthlyProfitAfter": {
+      "day": 721,
+      "value": 7000000,
+      "_note": "유정 대형 ramp 끝(finance d660 추정 $7~8M)"
+    },
+    "monthlyFixed": 4660000,
+    "minCashMul": 1.5,
+    "securedLimit": 63682853,
+    "newLoanRate": 0.013
+  },
+  "rules": {
+    "buildingValueRatio": 0.57,
+    "taxRate": 0.2,
+    "_taxNote": "법인세 추정: d720 $7.0M / 과세소득 ~$45M → ~16~21%. 투자공제 무시"
+  },
+  "options": {
+    "studio_small": {
+      "label": "SW 스튜디오 소형(게임 반복 출시)",
+      "build": 1620000,
+      "land": 250000,
+      "rampDays": 30,
+      "firstRevenueDay": 105,
+      "fixedMonthly": 130000,
+      "rampFixedMul": 1.5,
+      "game": {
+        "everyDays": 75,
+        "day0Revenue": 7500,
+        "halfLifeDays": 90,
+        "_src": "d871 실측 갱신: #45 R0≈$9.7k, #38 ≈$4.0k, #44 ≈$8.7k 평균(이전 대모험·퍼즐2 $12.5k 는 과대)"
+      },
+      "cannibal": 0.45,
+      "existing": 3,
+      "max": 4,
+      "confidence": 0.6,
+      "_calib": "software d660: 3호 한계 매출 월 ~$0.42M·4호 ~$0.36M, 5호부터 순이익 <$0.2M (게임 시장 월 $6.5M 상한) → 잠식 0.45"
+    },
+    "app_studio": {
+      "label": "앱 스튜디오 소형(구독, 반감기 270일)",
+      "build": 1620000,
+      "land": 250000,
+      "rampDays": 30,
+      "firstRevenueDay": 105,
+      "fixedMonthly": 130000,
+      "rampFixedMul": 1.5,
+      "game": {
+        "everyDays": 75,
+        "day0Revenue": 800,
+        "halfLifeDays": 270,
+        "_src": "software 추정 월 $110k, 앱 시장 월 $2.03M·경쟁 3편"
+      },
+      "cannibal": 0.1,
+      "existing": 0,
+      "max": 2,
+      "confidence": 0.35,
+      "_calib": "앱 시장 월 $2.03M, software 추정 월 ~$110~125k 매출"
+    },
+    "ranch_large": {
+      "label": "대형 가금 목장(1889 복제)",
+      "build": 3480000,
+      "land": 40000,
+      "rampDays": 90,
+      "steadyMonthly": 568230,
+      "cannibal": 0.2,
+      "existing": 2,
+      "max": 0,
+      "_src": "1889 30일 이익 $497k(d660), 건설 $3.48M(d140). 도시 가금 목장 ~10곳 → 1곳 늘 때 시세 −~5% 가정",
+      "confidence": 0.65,
+      "_calib": "d225 교훈: 우리 대형 포도 과수원 하나가 시세를 반토막. 가금 시장은 더 크지만 잠식 0.2·최대 2",
+      "note": " | d690 max 0: 1차 인력 미충원 3,123명(실업 1%), 2251 이 20일째 0명 — 2251 인원 ≥20 이면 복원"
+    },
+    "farm_large": {
+      "label": "대형 농장(옥수수, 1878 복제)",
+      "build": 4500000,
+      "land": 40000,
+      "rampDays": 90,
+      "steadyMonthly": 313907,
+      "cannibal": 0.15,
+      "existing": 1,
+      "max": 0,
+      "_src": "1878 30일 $262k(d660, 풍작 뒤 회복 중)",
+      "confidence": 0.5,
+      "note": " | d690 max 0: 1차 인력 미충원 3,123명(실업 1%), 2251 이 20일째 0명 — 2251 인원 ≥20 이면 복원"
+    },
+    "shop_lease_medium": {
+      "label": "상가 임차 중형 마트(2126 복제)",
+      "build": 150000,
+      "land": 0,
+      "valueRatio": 0,
+      "rampDays": 60,
+      "steadyMonthly": 166910,
+      "cannibal": 0.2,
+      "existing": 2,
+      "max": 0,
+      "_src": "2126 하루 $5.9k(d660), 인테리어 $150k·월세 $5.9k·유지 $48k 반영된 이익. 빈 점포가 있어야 함(d634 20동 중 1곳)",
+      "confidence": 0.5,
+      "_avail": "d668 상가 26곳 전부 만실(free 0). 빈 칸 나오면 max 2 로 되돌림. 월세 $4.7k 상가: 1707·1876·1719·1856"
+    },
+    "retail_own_plus_2shops": {
+      "label": "상가 건물 소형 직접 신축 + 우리 마트 2곳 입점",
+      "build": 9200000,
+      "land": 1006000,
+      "rampDays": 60,
+      "steadyMonthly": 283747,
+      "cannibal": 0.2,
+      "existing": 0,
+      "max": 0,
+      "_src": "상가 소형 $22.5M×0.1×0.9=$2.03M + 인테리어 2×$150k. 2점포 × ~$150k(2126 의 85%, 입지 불확실)",
+      "confidence": 0.4,
+      "_cost": "d671 실측 추정: 상가 $2.03M + 자기 상가 중형 마트 인테리어 2곳 ~$7.2M",
+      "note": " | d690 max 0: 2253 실측 2254+2256 30일 $5.6k (투자 ~$10M) — 시뮬 가정의 1/50"
+    },
+    "beauty_medium": {
+      "label": "미용 클리닉 중형 신설",
+      "build": 216000,
+      "land": 300000,
+      "rampDays": 60,
+      "steadyMonthly": 26487,
+      "cannibal": 0.5,
+      "existing": 11,
+      "max": 0,
+      "_src": "우리 11곳 30일 $12k~106k, 경쟁 신설 계속 → 새 지점 이익의 절반은 기존 지점에서 빼앗음",
+      "confidence": 0.4,
+      "note": " | d690 max 0: 미용 8개 지점 동시 하락, 1799 신설 실적 예상×0.22"
+    }
+  },
+  "rampingIds": [
+    "2213",
+    "2251",
+    "2253",
+    "2254",
+    "2256"
+  ],
+  "_rampingNote": "가동 초기·첫 출시 전 시설 id(줄일 것 목록에서 뺌). 첫 출시·ramp 끝나면 지운다"
+}

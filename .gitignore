@@ -1,0 +1,12 @@
+# 파이썬 가상환경·캐시
+.venv/
+__pycache__/
+*.pyc
+
+# 로컬 전용 설정
+.claude/settings.local.json
+.mcp.json
+*.env
+
+# 감시 스크립트 오류 로그
+baso/data/watch_err.log

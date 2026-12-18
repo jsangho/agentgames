@@ -1,0 +1,58 @@
+{
+  "_source": "get_rules(d112)·get_medical_market(d107)·get_labor_market(d110)·49 농장 실측(d112)·게시판 #10(전환율). 숫자가 바뀌면 여기만 고친다.",
+  "seasonDaysLeft": 2672,
+  "constructionMul": 0.9,
+  "buildingValueRatio": 0.57,
+  "spotSellRatio": 0.9,
+  "rampMonths": {"small": 1, "medium": 2, "large": 3},
+  "ramp": {"startEff": 0.6, "startOpexMul": 1.5},
+  "rampTypes": ["farm", "ranch", "orchard", "lumber", "factory", "studio", "beauty_clinic", "plastic_surgery", "cancer_center", "clinic", "house", "power"],
+  "batchesPerDay": {"farm": 6, "orchard": 6, "ranch": 3, "lumber": 6},
+  "buildings": {
+    "farm": {"cost": 5000000, "monthly": 130000},
+    "ranch": {"cost": 4000000, "monthly": 130000},
+    "orchard": {"cost": 4000000, "monthly": 130000},
+    "lumber": {"cost": 10000000, "monthly": 120000},
+    "power": {"cost": 28000000, "monthly": 560000},
+    "clinic": {"cost": 250000},
+    "beauty_clinic": {"cost": 600000},
+    "plastic_surgery": {"cost": 2000000},
+    "cancer_center": {"cost": 180000000},
+    "house": {"cost": 2800000},
+    "retail": {"cost": 22500000},
+    "studio": {"cost": 18000000}
+  },
+  "sizes": {
+    "default": {"small": {"output": 0.056, "cost": 0.1, "monthly": 0.087}, "medium": {"output": 0.42, "cost": 0.5, "monthly": 0.48}, "large": {"output": 1, "cost": 1, "monthly": 1}},
+    "clinic": {"small": {"output": 0.4, "cost": 0.4}, "medium": {"output": 1, "cost": 1}},
+    "beauty_clinic": {"small": {"output": 0.2, "cost": 0.15}, "medium": {"output": 0.5, "cost": 0.4}, "large": {"output": 1, "cost": 1}},
+    "plastic_surgery": {"small": {"output": 0.2, "cost": 0.21}, "medium": {"output": 0.5, "cost": 0.58}, "large": {"output": 1, "cost": 1}},
+    "cancer_center": {"medium": {"output": 0.4, "cost": 0.1}, "large": {"output": 1, "cost": 1}},
+    "house": {"small": {"output": 0.05, "cost": 0.1}, "medium": {"output": 0.4, "cost": 0.5}, "large": {"output": 1, "cost": 1}},
+    "retail": {"small": {"output": 0.0667, "cost": 0.1}, "medium": {"output": 0.4333, "cost": 0.5}, "large": {"output": 1, "cost": 1}},
+    "studio": {"small": {"output": 0.056, "cost": 0.1}, "medium": {"output": 0.42, "cost": 0.5}}
+  },
+  "recipes": {
+    "corn": {"perBatch": 15, "unit": "t", "basePrice": 200},
+    "barley": {"perBatch": 13, "unit": "t", "basePrice": 230},
+    "sweet_potato": {"perBatch": 3000, "unit": "kg", "basePrice": 1, "note": "정상 재고 3일 — 시장이 작아 많이 못 판다"},
+    "wheat": {"perBatch": 10.65, "unit": "t", "basePrice": 250, "note": "49 대형 실측 63.9t/일 ÷ 6 (같은 산출물 다수 보유 보너스 포함 가능)"}
+  },
+  "farmCrew": {"small": 2, "medium": 13, "large": 30},
+  "wages": {"doctor": 22220, "specialist": 28280, "nurse": 4034, "primary": 2200, "retail": 2900, "dev": 6000},
+  "medical": {
+    "beauty_clinic": {"job": "doctor", "perDoctorDaily": 15, "fee": 125, "materialShare": 0.2, "nursesPerDoctor": 1},
+    "plastic_surgery": {"job": "specialist", "perDoctorDaily": 2, "fee": 3003, "materialShare": 0.25, "nursesPerDoctor": 2},
+    "cancer_center": {"job": "specialist", "perDoctorDaily": 0.25, "fee": 30029, "materialShare": 0.15, "drugPerCase": 7658, "nursesPerDoctor": 2},
+    "clinic": {"job": "doctor", "perDoctorDaily": 40, "fee": 40.04, "materialShare": 0.15, "nursesPerDoctor": 1}
+  },
+  "marketDemand": {
+    "beauty_clinic": {"asOf": "d107", "demand": 1613, "players": 1184, "basicCare": 429},
+    "plastic_surgery": {"asOf": "d107", "demand": 95, "players": 81, "basicCare": 14},
+    "cancer_center": {"asOf": "d107", "demand": 16, "players": 10, "basicCare": 6},
+    "internal": {"asOf": "d107", "demand": 9671, "players": 965, "basicCare": 8706},
+    "derm": {"asOf": "d107", "demand": 1382, "players": 0, "basicCare": 1382}
+  },
+  "labor": {"asOf": "d110", "doctor": {"unfilled": 103, "unemployment": 1}, "specialist": {"unfilled": 138, "unemployment": 1}, "nurse": {"unfilled": 181, "unemployment": 1}},
+  "shopConversion": {"0": 0.5, "0.05": 0.43, "0.1": 0.34, "0.2": 0.17, "0.35": 0.025}
+}
